@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard.jsx'
 import Habits from './pages/Habits.jsx'
 import Analytics from './pages/Analytics.jsx'
 import Settings from './pages/Settings.jsx'
+import DevPlayground from './pages/DevPlayground.jsx'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/habits" element={<Habits />} />
         <Route path="/analytics" element={<Analytics />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/dev" element={<DevPlayground />} />
       </Route>
     </Routes>
   )
