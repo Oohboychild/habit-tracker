@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   ListChecks,
+  CalendarCheck,
   BarChart3,
   Settings as SettingsIcon,
   Sun,
@@ -11,6 +12,7 @@ import { useTheme } from '../../hooks/useTheme.js'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/tracker', label: 'Tracker', icon: CalendarCheck },
   { to: '/habits', label: 'Habits', icon: ListChecks },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/settings', label: 'Settings', icon: SettingsIcon },
@@ -34,7 +36,6 @@ export default function AppShell() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <div className="flex">
-        {/* Desktop sidebar */}
         <aside className="hidden md:flex md:flex-col w-64 h-screen sticky top-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h1 className="text-lg font-semibold tracking-tight">Habit Tracker</h1>
@@ -62,9 +63,7 @@ export default function AppShell() {
           </nav>
         </aside>
 
-        {/* Main content */}
         <main className="flex-1 min-w-0 pb-20 md:pb-0">
-          {/* Mobile top bar with theme toggle */}
           <div className="md:hidden sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
             <h1 className="text-base font-semibold tracking-tight">Habit Tracker</h1>
             <ThemeToggle />
@@ -76,9 +75,8 @@ export default function AppShell() {
         </main>
       </div>
 
-      {/* Mobile bottom nav */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
