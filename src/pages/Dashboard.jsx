@@ -10,6 +10,7 @@ import {
   getLongestStreak,
   getCompletionRate,
 } from '../services/streakService.js'
+import { getPreferences } from '../utils/preferences.js'
 import TodayTracker from '../components/habits/TodayTracker.jsx'
 
 export default function Dashboard() {
@@ -18,6 +19,7 @@ export default function Dashboard() {
 
   const today = new Date()
   const todayKey = toDateKey(today)
+  const displayName = getPreferences().displayName
 
   const completionsByHabit = useMemo(() => {
     const map = new Map()
@@ -87,7 +89,9 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight">Dashboard</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {displayName ? `Welcome back, ${displayName}` : 'Dashboard'}
+        </h2>
         <p className="text-slate-500 dark:text-slate-400 mt-1">
           {formatDisplayDate(today)} · {pct}% of today's habits complete
         </p>
