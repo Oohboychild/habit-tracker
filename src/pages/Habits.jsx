@@ -14,10 +14,10 @@ import {
   archiveHabit,
   unarchiveHabit,
 } from '../services/habitService.js'
+import { getCurrentStreak } from '../services/streakService.js'
 
 export default function Habits() {
   const { habits, archivedHabits, completions } = useApp()
-
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
   const [query, setQuery] = useState('')
@@ -30,6 +30,19 @@ export default function Habits() {
     }
     return map
   }, [completions])
+
+  const streakByHabit = useMemo(() => {
+    const map = new Map()
+    const byHabit = new Map()
+    for (const c of completions) {
+      if (!byHabit.has(c.habitId)) byHabit.set(c.habitId, [])
+      byHabit.get(c.habitId).push(c)
+    }
+    for (const h of [...habits, ...archivedHabits]) {
+      map.set(h.id, getCurrentStreak(h, byHabit.get(h.id) || []))
+    }
+    return map
+  }, [habits, archivedHabits, completions])
 
   const filteredActive = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -114,6 +127,7 @@ export default function Habits() {
               key={habit.id}
               habit={habit}
               completionCount={completionCounts.get(habit.id) || 0}
+              currentStreak={streakByHabit.get(habit.id) || 0}
               onEdit={openEdit}
               onArchive={async (h) => archiveHabit(h.id)}
               onDelete={setDeleteTarget}
@@ -133,6 +147,7 @@ export default function Habits() {
                 key={habit.id}
                 habit={habit}
                 completionCount={completionCounts.get(habit.id) || 0}
+                currentStreak={streakByHabit.get(habit.id) || 0}
                 archived
                 onUnarchive={async (h) => unarchiveHabit(h.id)}
                 onDelete={setDeleteTarget}

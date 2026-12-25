@@ -23,7 +23,7 @@ export default function DevPlayground() {
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">UI Playground</h2>
         <p className="text-slate-500 dark:text-slate-400 mt-1">
-          Temporary route for verifying primitives. Removed before production.
+          Temporary route for verifying primitives.
         </p>
       </div>
 
@@ -42,11 +42,9 @@ export default function DevPlayground() {
             {loading ? 'Loading…' : 'Simulate loading'}
           </Button>
           <Button disabled>Disabled</Button>
-        </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <Button size="sm">Small</Button>
-          <Button size="md">Medium</Button>
-          <Button size="lg">Large</Button>
+          <Button variant="danger" size="sm" leftIcon={Trash2}>
+            Delete
+          </Button>
         </div>
       </Card>
 

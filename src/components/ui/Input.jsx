@@ -1,15 +1,7 @@
 import { forwardRef, useId } from 'react'
 
 export const Input = forwardRef(function Input(
-  {
-    label,
-    error,
-    helper,
-    className = '',
-    containerClassName = '',
-    type = 'text',
-    ...rest
-  },
+  { label, error, helper, className = '', containerClassName = '', type = 'text', ...rest },
   ref
 ) {
   const id = useId()
@@ -30,9 +22,7 @@ export const Input = forwardRef(function Input(
         aria-invalid={!!error}
         aria-describedby={error || helper ? `${id}-desc` : undefined}
         className={`w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-800 border text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors ${
-          error
-            ? 'border-rose-400 focus:ring-rose-500'
-            : 'border-slate-200 dark:border-slate-700'
+          error ? 'border-rose-400 focus:ring-rose-500' : 'border-slate-200 dark:border-slate-700'
         } ${className}`}
         {...rest}
       />
@@ -40,9 +30,7 @@ export const Input = forwardRef(function Input(
         <p
           id={`${id}-desc`}
           className={`text-xs ${
-            error
-              ? 'text-rose-600 dark:text-rose-400'
-              : 'text-slate-500 dark:text-slate-400'
+            error ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'
           }`}
         >
           {error || helper}
@@ -78,9 +66,7 @@ export function Textarea({
         aria-invalid={!!error}
         aria-describedby={error || helper ? `${id}-desc` : undefined}
         className={`w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors resize-y ${
-          error
-            ? 'border-rose-400 focus:ring-rose-500'
-            : 'border-slate-200 dark:border-slate-700'
+          error ? 'border-rose-400 focus:ring-rose-500' : 'border-slate-200 dark:border-slate-700'
         } ${className}`}
         {...rest}
       />
@@ -88,9 +74,7 @@ export function Textarea({
         <p
           id={`${id}-desc`}
           className={`text-xs ${
-            error
-              ? 'text-rose-600 dark:text-rose-400'
-              : 'text-slate-500 dark:text-slate-400'
+            error ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'
           }`}
         >
           {error || helper}

@@ -2,17 +2,12 @@ import { db, generateId } from '../db/database.js'
 import { toDateKey } from '../utils/dates.js'
 import { CATEGORIES } from '../utils/constants.js'
 
-/**
- * Validates and normalizes habit input.
- * Throws Error with a user-friendly message if invalid.
- */
 export function validateHabitInput(input) {
   const name = (input.name || '').trim()
   if (!name) throw new Error('Habit name is required.')
   if (name.length > 60) throw new Error('Habit name must be 60 characters or fewer.')
 
   const emoji = input.emoji?.trim() || '🎯'
-
   const categoryIds = new Set(CATEGORIES.map((c) => c.id))
   const category = categoryIds.has(input.category) ? input.category : 'other'
 
@@ -45,7 +40,6 @@ export function validateHabitInput(input) {
   }
 }
 
-/** Creates a new habit and returns it. */
 export async function createHabit(input) {
   const clean = validateHabitInput(input)
   const habit = {
@@ -60,7 +54,6 @@ export async function createHabit(input) {
   return habit
 }
 
-/** Updates an existing habit by id. */
 export async function updateHabit(id, input) {
   const clean = validateHabitInput(input)
   await db.habits.update(id, {
@@ -70,7 +63,6 @@ export async function updateHabit(id, input) {
   return { id, ...clean }
 }
 
-/** Permanently deletes a habit AND its completion history. */
 export async function deleteHabit(id) {
   await db.transaction('rw', db.habits, db.completions, async () => {
     await db.completions.where('habitId').equals(id).delete()
@@ -78,12 +70,10 @@ export async function deleteHabit(id) {
   })
 }
 
-/** Soft-deletes a habit (keeps history). */
 export async function archiveHabit(id) {
   await db.habits.update(id, { archived: true })
 }
 
-/** Restores an archived habit. */
 export async function unarchiveHabit(id) {
   await db.habits.update(id, { archived: false })
 }

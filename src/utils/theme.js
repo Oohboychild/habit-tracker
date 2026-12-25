@@ -4,9 +4,7 @@ export function getStoredTheme() {
   try {
     const v = localStorage.getItem(STORAGE_KEY)
     if (v === 'light' || v === 'dark') return v
-  } catch {
-    // localStorage can throw in private mode — fall through
-  }
+  } catch {}
   return null
 }
 
@@ -28,7 +26,5 @@ export function applyThemeToDocument(theme) {
 export function persistTheme(theme) {
   try {
     localStorage.setItem(STORAGE_KEY, theme)
-  } catch {
-    // ignore write failures
-  }
+  } catch {}
 }

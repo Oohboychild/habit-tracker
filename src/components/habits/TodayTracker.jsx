@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Check, CalendarDays } from 'lucide-react'
 import Card from '../ui/Card.jsx'
 import Badge from '../ui/Badge.jsx'
 import Button from '../ui/Button.jsx'
 import EmptyState from '../ui/EmptyState.jsx'
+import StreakBadge from './StreakBadge.jsx'
 import { useApp } from '../../context/AppContext.jsx'
 import { CATEGORY_MAP, isScheduledOn } from '../../utils/constants.js'
 import {
@@ -14,6 +15,7 @@ import {
   formatDisplayDate,
 } from '../../utils/dates.js'
 import { toggleCompletion } from '../../services/completionService.js'
+import { getCurrentStreak } from '../../services/streakService.js'
 
 export default function TodayTracker({ initialDateKey }) {
   const { habits, completions } = useApp()
@@ -22,10 +24,8 @@ export default function TodayTracker({ initialDateKey }) {
 
   const todayKey = toDateKey()
   const isToday = dateKey === todayKey
-
   const date = useMemo(() => fromDateKey(dateKey), [dateKey])
 
-  // Habits scheduled for this date (and started on/before it).
   const scheduled = useMemo(() => {
     return habits
       .filter((h) => isScheduledOn(h, date))
@@ -33,7 +33,6 @@ export default function TodayTracker({ initialDateKey }) {
       .sort((a, b) => a.name.localeCompare(b.name))
   }, [habits, date, dateKey])
 
-  // Completion lookup for this date: habitId -> completion
   const completedByHabit = useMemo(() => {
     const map = new Map()
     for (const c of completions) {
@@ -42,8 +41,22 @@ export default function TodayTracker({ initialDateKey }) {
     return map
   }, [completions, dateKey])
 
+  const streakByHabit = useMemo(() => {
+    const map = new Map()
+    const byHabit = new Map()
+    for (const c of completions) {
+      if (!byHabit.has(c.habitId)) byHabit.set(c.habitId, [])
+      byHabit.get(c.habitId).push(c)
+    }
+    for (const h of habits) {
+      map.set(h.id, getCurrentStreak(h, byHabit.get(h.id) || []))
+    }
+    return map
+  }, [habits, completions])
+
   const completedCount = scheduled.filter((h) => completedByHabit.has(h.id)).length
-  const pct = scheduled.length === 0 ? 0 : Math.round((completedCount / scheduled.length) * 100)
+  const pct =
+    scheduled.length === 0 ? 0 : Math.round((completedCount / scheduled.length) * 100)
 
   const handleToggle = async (habitId) => {
     setBusyId(habitId)
@@ -92,10 +105,7 @@ export default function TodayTracker({ initialDateKey }) {
       </div>
 
       <div className="mt-4 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-        <div
-          className="h-full bg-brand-600 transition-all"
-          style={{ width: `${pct}%` }}
-        />
+        <div className="h-full bg-brand-600 transition-all" style={{ width: `${pct}%` }} />
       </div>
 
       <div className="mt-4 space-y-2">
@@ -145,7 +155,10 @@ export default function TodayTracker({ initialDateKey }) {
                     Target: {habit.target}
                   </span>
                 </span>
-                <Badge color={category.color}>{category.label}</Badge>
+                <div className="flex items-center gap-1.5">
+                  <StreakBadge streak={streakByHabit.get(habit.id) || 0} />
+                  <Badge color={category.color}>{category.label}</Badge>
+                </div>
               </button>
             )
           })

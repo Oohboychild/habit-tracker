@@ -2,11 +2,13 @@ import { Pencil, Archive, Trash2, RotateCcw } from 'lucide-react'
 import Card from '../ui/Card.jsx'
 import Badge from '../ui/Badge.jsx'
 import Button from '../ui/Button.jsx'
+import StreakBadge from './StreakBadge.jsx'
 import { CATEGORY_MAP } from '../../utils/constants.js'
 
 export default function HabitCard({
   habit,
   completionCount = 0,
+  currentStreak = 0,
   onEdit,
   onArchive,
   onDelete,
@@ -33,6 +35,7 @@ export default function HabitCard({
             {habit.name}
           </h3>
           <Badge color={category.color}>{category.label}</Badge>
+          <StreakBadge streak={currentStreak} />
         </div>
         {habit.description && (
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">

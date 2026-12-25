@@ -10,7 +10,6 @@ export const ThemeContext = createContext(null)
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => resolveInitialTheme())
 
-  // Apply on mount and whenever theme changes
   useEffect(() => {
     applyThemeToDocument(theme)
     persistTheme(theme)

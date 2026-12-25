@@ -6,12 +6,7 @@ const COLORS = {
   rose: 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
 }
 
-export default function Badge({
-  children,
-  color = 'slate',
-  className = '',
-  ...rest
-}) {
+export default function Badge({ children, color = 'slate', className = '', ...rest }) {
   return (
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${COLORS[color] || COLORS.slate} ${className}`}
